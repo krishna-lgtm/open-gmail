@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open Gmail</title>
+<style>
+  body { font-family: system-ui, -apple-system, Roboto, sans-serif; margin: 0; padding: 32px 20px; background: #f6f7f9; color: #1f2328; text-align: center; }
+  h1 { font-size: 20px; margin: 8px 0 24px; }
+  a.btn { display: block; max-width: 320px; margin: 12px auto; padding: 16px; border-radius: 12px; background: #1a73e8; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
+  a.btn.alt { background: #fff; color: #1a73e8; border: 2px solid #1a73e8; }
+  p { font-size: 14px; color: #57606a; }
+</style>
+</head>
+<body>
+<h1>Open Gmail</h1>
+<a class="btn" id="way1" href="#">Way 1: Gmail app</a>
+<a class="btn" id="way2" href="#">Way 2: Gmail app</a>
+<a class="btn alt" id="web" href="https://mail.google.com/mail/u/0/">Gmail in browser</a>
+<p id="note"></p>
+<script>
+  var ua = navigator.userAgent || "";
+  var web = "https://mail.google.com/mail/u/0/";
+  var w1 = document.getElementById("way1"), w2 = document.getElementById("way2");
+  if (/android/i.test(ua)) {
+    // Way 1: launch the Gmail app's home screen (the inbox)
+    w1.href = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;end";
+    // Way 2: hand the Gmail web address to the Gmail app
+    w2.href = "intent://mail.google.com/mail/u/0/#Intent;scheme=https;package=com.google.android.gm;end";
+  } else if (/iphone|ipad|ipod/i.test(ua)) {
+    w1.href = "googlegmail://";
+    w2.href = "googlegmail:///";
+  } else {
+    w1.href = web; w2.href = web;
+    document.getElementById("note").textContent = "On a computer, Gmail opens in the browser.";
+  }
+</script>
+</body>
+</html>
